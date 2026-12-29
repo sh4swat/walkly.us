@@ -1,705 +1,1155 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Walkly.us — Turn Steps Into Rewards</title>
-  <meta name="description" content="Walk daily, earn points, redeem rewards. A clean, fast, mobile-first landing page built for installs." />
-  <meta name="theme-color" content="#2ECC71" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- ========================================================= -->
+  <!-- >>> EDIT YOUR GLOBAL LINK ONCE RIGHT HERE <<<             -->
+  <!-- ========================================================= -->
+  <script>
+    const OFFER_LINK = "https://swcapp.com/i/walkly.us";
+  </script>
+
+  <title>Walkly.us — Get Rewarded For Every Step</title>
+  <meta name="description" content="Walk daily, earn points automatically in the background, and redeem rewards anytime. Free on iOS & Android." />
+  <meta name="theme-color" content="#10b981" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
-    :root{
-      --bg:#ffffff;
-      --ink:#0f172a;         /* slate-900 */
-      --muted:#475569;       /* slate-600 */
-      --muted2:#64748b;      /* slate-500 */
-      --line:#e5e7eb;        /* gray-200 */
-      --soft:#f8fafc;        /* slate-50 */
-      --soft2:#f1f5f9;       /* slate-100 */
-
-      --brand:#2ECC71;       /* fresh green */
-      --brand2:#22c55e;      /* green-500 */
-      --cta:#2563eb;         /* blue-600 (optional accent) */
-      --shadow:0 12px 30px rgba(2, 8, 23, .10);
-      --shadow2:0 8px 20px rgba(2, 8, 23, .08);
-      --r:18px;
+    :root {
+      --emerald: #10b981;
+      --emerald-dark: #059669;
+      --emerald-deep: #047857;
+      --mint-bg: #ecfdf5;
+      --mint-soft: #f0fdf9;
+      --mint-border: #bbf7d0;
+      --text-dark: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --text-light: #94a3b8;
+      --bg-page: #ffffff;
+      --border-soft: #e2e8f0;
     }
 
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{
-      margin:0;
-      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial;
-      color:var(--ink);
-      background:
-        radial-gradient(900px 500px at 95% -10%, rgba(46, 204, 113, .20), transparent 60%),
-        radial-gradient(900px 500px at -10% 15%, rgba(37, 99, 235, .12), transparent 60%),
-        var(--bg);
-    }
-    a{color:inherit}
-    .wrap{max-width:1080px;margin:0 auto;padding:18px}
-    .container{max-width:1080px;margin:0 auto;padding:0 18px}
-    .card{
-      background:rgba(255,255,255,.85);
-      border:1px solid var(--line);
-      border-radius:var(--r);
-      box-shadow:var(--shadow);
-    }
-    .glass{
-      background:rgba(255,255,255,.72);
-      backdrop-filter: blur(10px) saturate(140%);
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    /* Header */
-    header{
-      position:sticky; top:0; z-index:50;
-      border-bottom:1px solid var(--line);
-      background:rgba(255,255,255,.75);
-      backdrop-filter: blur(10px) saturate(140%);
-    }
-    .nav{
-      display:flex; align-items:center; justify-content:space-between;
-      gap:14px; padding:12px 0;
-    }
-    .brand{
-      display:flex; align-items:center; gap:10px;
-      font-weight:800; letter-spacing:-0.02em;
-    }
-    .logo{
-      width:40px;height:40px;border-radius:12px;
-      display:grid;place-items:center;
-      background:linear-gradient(135deg, rgba(46,204,113,1), rgba(37,99,235,.9));
-      color:#fff;
-      box-shadow:var(--shadow2);
-      font-size:18px;
-    }
-    .brand small{
-      display:block;
-      font-weight:600;
-      color:var(--muted2);
-      letter-spacing:0;
-      margin-top:2px;
-      font-size:12px;
+    html {
+      scroll-behavior: smooth;
     }
 
-    /* Buttons */
-    .btn{
-      --px:18px; --py:12px;
-      display:inline-flex; align-items:center; justify-content:center; gap:10px;
-      padding:var(--py) var(--px);
-      border-radius:14px;
-      border:1px solid transparent;
-      font-weight:800;
-      text-decoration:none;
-      cursor:pointer;
-      transition:transform .08s ease, box-shadow .18s ease, filter .18s ease;
-      user-select:none;
-      white-space:nowrap;
-    }
-    .btn:active{transform:translateY(1px)}
-    .btnPrimary{
-      background:linear-gradient(135deg, var(--brand), var(--cta));
-      color:#fff;
-      box-shadow:var(--shadow);
-    }
-    .btnPrimary:hover{filter:brightness(1.03)}
-    .btnGhost{
-      background:#fff;
-      border-color:var(--line);
-      color:var(--ink);
-      box-shadow:none;
-    }
-    .btnGhost:hover{box-shadow:var(--shadow2)}
-    .btnWide{width:100%}
-
-    /* Hero */
-    .hero{
-      padding:22px 0 14px;
-    }
-    .heroGrid{
-      display:grid;
-      grid-template-columns: 1.1fr .9fr;
-      gap:18px;
-      align-items:stretch;
-    }
-    @media (max-width: 900px){
-      .heroGrid{grid-template-columns:1fr}
-    }
-    .heroCard{padding:22px}
-    .kicker{
-      display:inline-flex; align-items:center; gap:8px;
-      padding:8px 12px;
-      border-radius:999px;
-      background:var(--soft);
-      border:1px solid var(--line);
-      color:var(--muted);
-      font-weight:700;
-      font-size:13px;
-    }
-    h1{
-      margin:12px 0 10px;
-      font-size:44px;
-      line-height:1.08;
-      letter-spacing:-0.03em;
-    }
-    .sub{
-      margin:0 0 14px;
-      color:var(--muted);
-      font-size:16px;
-      line-height:1.55;
-      max-width:52ch;
-    }
-    @media (max-width: 520px){
-      h1{font-size:34px}
-      .sub{font-size:15px}
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .ctaRow{display:flex; gap:12px; flex-wrap:wrap; margin:12px 0 6px}
-    .micro{
-      margin:8px 0 0;
-      color:var(--muted2);
-      font-size:13px;
-      line-height:1.4;
+    /* Animations */
+    @keyframes pulseDot {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
+      }
+      50% {
+        opacity: 0.75;
+        transform: scale(1.15);
+        box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+      }
     }
 
-    .bullets{
-      display:grid; grid-template-columns:1fr 1fr;
-      gap:10px 14px;
-      margin:16px 0 0;
-      padding:0;
-      list-style:none;
-    }
-    @media (max-width: 520px){
-      .bullets{grid-template-columns:1fr}
-    }
-    .bullets li{
-      display:flex; align-items:flex-start; gap:10px;
-      color:var(--ink);
-      font-weight:650;
-    }
-    .tick{
-      width:18px;height:18px;border-radius:50%;
-      background:rgba(46,204,113,.15);
-      border:1px solid rgba(46,204,113,.35);
-      display:grid;place-items:center;
-      margin-top:2px;
-      flex:0 0 auto;
-    }
-    .tick svg{width:12px;height:12px}
-
-    /* Phone mock */
-    .mock{
-      padding:18px;
-      position:relative;
-      overflow:hidden;
-    }
-    .mockInner{
-      padding:18px;
-      border-radius:var(--r);
-      background:linear-gradient(180deg, rgba(46,204,113,.10), rgba(37,99,235,.06));
-      border:1px solid var(--line);
-      height:100%;
-      min-height:260px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-    }
-    .phone{
-      width:min(320px, 92%);
-      border-radius:28px;
-      background:#0b1220;
-      border:1px solid rgba(255,255,255,.12);
-      box-shadow:0 20px 60px rgba(2,8,23,.25);
-      overflow:hidden;
-    }
-    .phoneTop{
-      padding:14px 16px;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      color:#fff;
-      font-weight:700;
-      font-size:13px;
-      background:linear-gradient(135deg, rgba(46,204,113,.85), rgba(37,99,235,.85));
-    }
-    .phoneBody{
-      padding:16px;
-      color:#e8eefc;
-      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
-    }
-    .statRow{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px}
-    .stat{
-      background:rgba(255,255,255,.06);
-      border:1px solid rgba(255,255,255,.10);
-      border-radius:16px;
-      padding:12px;
-    }
-    .stat .n{font-size:18px;font-weight:900}
-    .stat .t{font-size:12px;color:rgba(232,238,252,.75);margin-top:3px}
-
-    /* Sections */
-    .section{padding:18px 0}
-    .sectionTitle{
-      margin:0 0 12px;
-      font-size:22px;
-      letter-spacing:-0.02em;
-      text-align:center;
-    }
-    .sectionLead{
-      margin:0 auto 14px;
-      max-width:60ch;
-      text-align:center;
-      color:var(--muted);
-      line-height:1.55;
-      font-size:14.5px;
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
-    @media (max-width: 900px){.grid3{grid-template-columns:1fr}}
-    .tile{
-      padding:16px;
-      border:1px solid var(--line);
-      border-radius:16px;
-      background:#fff;
-      box-shadow:var(--shadow2);
-    }
-    .tile h3{margin:10px 0 6px; font-size:16px}
-    .tile p{margin:0; color:var(--muted); line-height:1.5; font-size:14px}
-    .icon{
-      width:40px;height:40px;border-radius:14px;
-      display:grid;place-items:center;
-      background:rgba(46,204,113,.12);
-      border:1px solid rgba(46,204,113,.25);
-    }
-    .icon svg{width:20px;height:20px}
-
-    .steps{counter-reset:s}
-    .step{
-      position:relative;
-      padding-left:54px;
-    }
-    .step:before{
-      counter-increment:s;
-      content:counter(s);
-      position:absolute;
-      left:16px; top:16px;
-      width:26px;height:26px;
-      border-radius:50%;
-      display:grid;place-items:center;
-      font-weight:900;
-      color:#fff;
-      background:linear-gradient(135deg, var(--brand), var(--cta));
-      box-shadow:var(--shadow2);
+    @keyframes shimmerSweep {
+      0% {
+        transform: translateX(-140%) skewX(-20deg);
+      }
+      100% {
+        transform: translateX(260%) skewX(-20deg);
+      }
     }
 
-    /* FAQ */
-    .faq{max-width:860px;margin:0 auto;display:grid;gap:10px}
-    details{
-      border:1px solid var(--line);
-      border-radius:14px;
-      background:#fff;
-      padding:12px 14px;
-      box-shadow:var(--shadow2);
+    /* Top Header */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid #eef2f6;
     }
-    summary{
-      cursor:pointer;
-      font-weight:800;
-      color:var(--ink);
-    }
-    details p{margin:10px 0 0;color:var(--muted);line-height:1.55;font-size:14px}
 
-    /* Final CTA */
-    .final{
-      padding:18px;
-      text-align:center;
-      border:1px solid var(--line);
-      border-radius:var(--r);
-      background:linear-gradient(180deg, rgba(46,204,113,.10), rgba(37,99,235,.06));
-      box-shadow:var(--shadow);
+    .top-bar-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
-    .final h2{margin:0 0 6px; font-size:26px; letter-spacing:-0.02em}
-    .final p{margin:0 auto 14px; max-width:58ch; color:var(--muted); line-height:1.55}
-    .final .btn{font-size:16px; --px:22px; --py:14px}
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px -4px rgba(16, 185, 129, 0.45);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: -0.4px;
+    }
+
+    .brand-name span {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-left: 1px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--mint-bg);
+      border: 1px solid var(--mint-border);
+      color: var(--emerald-deep);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--emerald);
+      display: inline-block;
+      animation: pulseDot 1.9s infinite;
+      flex-shrink: 0;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Hero Section */
+    .hero-wrap {
+      background: radial-gradient(460px 300px at 50% 24%, rgba(16, 185, 129, 0.11) 0%, rgba(255, 255, 255, 0) 72%);
+      padding: 24px 0 28px;
+    }
+
+    /* Apple Health Style Step Widget Card */
+    .step-widget {
+      background-color: #ffffff;
+      border: 1px solid #e6f4ee;
+      border-radius: 24px;
+      padding: 24px 18px 20px;
+      max-width: 344px;
+      margin: 0 auto 26px;
+      box-shadow: 0 20px 44px -16px rgba(16, 185, 129, 0.2), 0 6px 16px -6px rgba(15, 23, 42, 0.05);
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-svg {
+      width: 176px;
+      height: 176px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: #e6f7f0;
+      stroke-width: 11;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: url(#emeraldRingGrad);
+      stroke-width: 11;
+      stroke-linecap: round;
+      stroke-dasharray: 477.52;
+      stroke-dashoffset: 477.52;
+      transition: stroke-dashoffset 1.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .step-count {
+      font-size: 33px;
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: -1px;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-label {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 3px;
+      margin-bottom: 8px;
+    }
+
+    .widget-pills {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .metric-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--mint-soft);
+      border: 1px solid #d1fae5;
+      color: var(--emerald-deep);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Hero Text & CTA */
+    .hero-copy {
+      text-align: center;
+      animation: fadeUp 0.55s ease 0.08s both;
+    }
+
+    .hero-title {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: -0.7px;
+      line-height: 1.16;
+      margin-bottom: 10px;
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      max-width: 34ch;
+      margin: 0 auto 22px;
+    }
+
+    .cta-btn {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 15.5px;
+      letter-spacing: 0.35px;
+      padding: 17px 22px;
+      border-radius: 999px;
+      box-shadow: 0 12px 26px -8px rgba(16, 185, 129, 0.55);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .cta-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.28) 50%, rgba(255, 255, 255, 0) 100%);
+      transform: translateX(-140%) skewX(-20deg);
+      pointer-events: none;
+    }
+
+    .cta-btn:hover::before {
+      animation: shimmerSweep 0.75s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px -8px rgba(16, 185, 129, 0.65);
+    }
+
+    .cta-btn:active {
+      transform: scale(0.985);
+    }
+
+    .cta-micro {
+      font-size: 12px;
+      color: var(--text-light);
+      margin-top: 11px;
+    }
+
+    /* 3-Item Feature Strip */
+    .trust-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+      margin-top: 22px;
+    }
+
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-body);
+    }
+
+    .trust-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: var(--emerald);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background-color: #eef2f6;
+      margin: 4px 0 30px;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* How It Works Section */
+    .steps-section {
+      padding-bottom: 32px;
+    }
+
+    .section-head-center {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .section-kicker {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      color: var(--emerald-dark);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .section-heading {
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: -0.45px;
+    }
+
+    .steps-list {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .steps-list::before {
+      content: '';
+      position: absolute;
+      left: 16px;
+      top: 24px;
+      bottom: 24px;
+      width: 2px;
+      background-color: #d1fae5;
+      z-index: 1;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 5px 12px -2px rgba(16, 185, 129, 0.35);
+    }
+
+    .step-card {
+      flex: 1;
+      background-color: #ffffff;
+      border: 1px solid #e6ebf2;
+      border-radius: 14px;
+      padding: 15px 16px;
+      font-size: 14.5px;
+      color: var(--text-dark);
+      line-height: 1.45;
+      box-shadow: 0 3px 10px -4px rgba(15, 23, 42, 0.05);
+    }
+
+    /* Feedback / Comments Section */
+    .feedback-section {
+      padding-bottom: 28px;
+    }
+
+    .feedback-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .feedback-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: -0.3px;
+    }
+
+    .feedback-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--mint-bg);
+      border: 1px solid var(--mint-border);
+      color: var(--emerald-deep);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    /* Comment Input Row */
+    .comment-input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .you-avatar {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      border-radius: 50%;
+      background-color: var(--mint-bg);
+      border: 1px solid var(--mint-border);
+      color: var(--emerald-deep);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .comment-form {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .comment-input {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .comment-input:focus {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+    }
+
+    .post-btn {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px -2px rgba(16, 185, 129, 0.35);
+      transition: opacity 0.15s, transform 0.15s;
+    }
+
+    .post-btn:hover {
+      opacity: 0.94;
+    }
+
+    .post-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Comments List */
+    .comments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .comment-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background-color: #ffffff;
+      border: 1px solid #e6ebf2;
+      border-radius: 16px;
+      padding: 14px 15px;
+      box-shadow: 0 3px 10px -4px rgba(15, 23, 42, 0.05);
+      animation: fadeUp 0.35s ease both;
+    }
+
+    .comment-avatar {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      background-color: #e2e8f0;
+    }
+
+    .comment-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .comment-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .comment-author {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .comment-time {
+      font-size: 12px;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .comment-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .comment-text {
+      font-size: 13.8px;
+      color: var(--text-body);
+      line-height: 1.45;
+      flex: 1;
+    }
+
+    .like-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid #e2e8f0;
+      background-color: #f8fafc;
+      color: #475569;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .like-btn:active {
+      transform: scale(0.93);
+    }
+
+    .like-btn.liked {
+      background-color: var(--mint-bg);
+      border-color: var(--mint-border);
+      color: var(--emerald-deep);
+    }
+
+    .like-btn svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .load-more-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 18px;
+    }
+
+    .load-more-btn {
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1px solid #dce3ec;
+      background-color: #ffffff;
+      color: var(--text-dark);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+      transition: background-color 0.15s, transform 0.15s;
+    }
+
+    .load-more-btn:hover {
+      background-color: #f8fafc;
+      transform: translateY(-1px);
+    }
+
+    /* Bottom CTA */
+    .bottom-cta-section {
+      padding: 4px 0 24px;
+    }
 
     /* Footer */
-    footer{
-      margin-top:16px;
-      padding:18px 0 26px;
-      color:var(--muted2);
-      font-size:12.5px;
-      line-height:1.55;
-      border-top:1px solid var(--line);
-    }
-    footer a{color:var(--muted); text-decoration:underline}
-    .footRow{
-      display:flex;
-      gap:12px;
-      flex-wrap:wrap;
-      align-items:center;
-      justify-content:space-between;
-    }
-    .links{display:flex; gap:12px; flex-wrap:wrap}
-
-    /* Sticky CTA (mobile) */
-    .sticky{
-      position:fixed;
-      left:0; right:0; bottom:0;
-      z-index:60;
-      background:rgba(255,255,255,.85);
-      backdrop-filter: blur(10px) saturate(150%);
-      border-top:1px solid var(--line);
-      padding:10px 12px;
-      display:none;
-    }
-    .stickyInner{
-      max-width:1080px;
-      margin:0 auto;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:10px;
-    }
-    .stickyTxt{
-      font-weight:900;
-      color:var(--ink);
-      line-height:1.1;
-      font-size:13px;
-    }
-    .stickyTxt span{display:block;color:var(--muted);font-weight:700;font-size:12px;margin-top:2px}
-    @media (max-width: 920px){
-      .sticky{display:block}
-      body{padding-bottom:74px}
+    .footer {
+      text-align: center;
+      padding: 4px 0 36px;
     }
 
-    /* Small utilities */
-    .center{text-align:center}
-    .softCard{
-      padding:14px;
-      border-radius:16px;
-      background:var(--soft);
-      border:1px solid var(--line);
+    .footer-line {
+      font-size: 12.5px;
+      color: var(--text-light);
+      margin-bottom: 6px;
     }
-    .tiny{font-size:12px;color:var(--muted2)}
+
+    .footer-note {
+      font-size: 11.5px;
+      color: #a0aec0;
+      line-height: 1.5;
+      max-width: 44ch;
+      margin: 0 auto;
+    }
   </style>
 </head>
-
 <body>
-  <header>
-    <div class="container">
-      <div class="nav">
-        <div class="brand" aria-label="Walkly.us">
-          <div class="logo">W</div>
-          <div>
-            Walkly.us
-            <small>Walk • Earn • Redeem</small>
-          </div>
-        </div>
 
-        <a class="btn btnPrimary" id="btnTop" aria-label="Download and start earning">Download & Start Earning</a>
+  <!-- Top Minimalist Header -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a href="#download" class="brand" aria-label="Walkly.us">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+            <path d="M4 16.5C4 15.1 4.9 14 6.2 13.7L9.5 13L11.6 8.8C12 8 13 7.8 13.6 8.4L15.4 10.2C16.2 11 17.3 11.5 18.4 11.7L19.8 12C20.9 12.2 21.7 13.2 21.7 14.3V16.5C21.7 17.3 21 18 20.2 18H5.5C4.7 18 4 17.3 4 16.5Z" fill="#ffffff"/>
+            <path d="M4 20H21.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-name">Walkly<span>.us</span></div>
+      </a>
+
+      <div class="status-pill">
+        <span class="live-dot"></span>
+        FREE &bull; iOS &amp; ANDROID
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <!-- HERO -->
-    <section class="hero">
-      <div class="heroGrid">
-        <div class="card heroCard">
-          <div class="kicker">
-            <!-- shield icon -->
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M12 2l8 4v6c0 5-3.4 9.4-8 10-4.6-.6-8-5-8-10V6l8-4z" stroke="currentColor" stroke-width="2"/>
-              <path d="M8.5 12l2.2 2.2 4.8-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Hero Section -->
+  <section class="hero-wrap">
+    <div class="container">
+      <!-- Floating Step Progress Card -->
+      <div class="step-widget" aria-label="Daily step tracking preview">
+        <div class="ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 176 176" aria-hidden="true">
+            <defs>
+              <linearGradient id="emeraldRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#34d399"/>
+                <stop offset="100%" stop-color="#059669"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring-track" cx="88" cy="88" r="76" />
+            <circle class="ring-progress" id="stepRing" cx="88" cy="88" r="76" />
+          </svg>
+
+          <div class="ring-center">
+            <div class="step-count" id="stepCounter">8,420</div>
+            <div class="step-label">Steps today</div>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 16.5C4 15.1 4.9 14 6.2 13.7L9.5 13L11.6 8.8C12 8 13 7.8 13.6 8.4L15.4 10.2C16.2 11 17.3 11.5 18.4 11.7L19.8 12C20.9 12.2 21.7 13.2 21.7 14.3V16.5C21.7 17.3 21 18 20.2 18H5.5C4.7 18 4 17.3 4 16.5Z" fill="#10b981"/>
+              <path d="M4 20H21.5" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
             </svg>
-            Free • Mobile-first • iOS & Android
           </div>
-
-          <h1>Turn Your Steps Into Rewards</h1>
-          <p class="sub">
-            Walk daily, earn points automatically, and redeem rewards inside the app.
-            Simple, legit, and designed for busy people.
-          </p>
-
-          <div class="ctaRow">
-            <a class="btn btnPrimary" id="btnPrimary">Download & Start Earning</a>
-            <a class="btn btnGhost" href="#how" aria-label="See how it works">How it works</a>
-          </div>
-
-          <p class="micro">Free download • No credit card • Works worldwide</p>
-
-          <ul class="bullets" aria-label="Key benefits">
-            <li>
-              <span class="tick" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <path d="M20 6L9 17l-5-5" stroke="#2ECC71" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
-              Runs in the background
-            </li>
-            <li>
-              <span class="tick" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <path d="M20 6L9 17l-5-5" stroke="#2ECC71" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
-              No equipment needed
-            </li>
-            <li>
-              <span class="tick" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <path d="M20 6L9 17l-5-5" stroke="#2ECC71" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
-              Easy setup (under 60s)
-            </li>
-            <li>
-              <span class="tick" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <path d="M20 6L9 17l-5-5" stroke="#2ECC71" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
-              Clear reward tracking
-            </li>
-          </ul>
         </div>
 
-        <!-- Mock visual card -->
-        <div class="card mock glass" aria-label="App preview">
-          <div class="mockInner">
-            <div class="phone" role="img" aria-label="App-style preview showing steps and points">
-              <div class="phoneTop">
-                <div>Today</div>
-                <div>Walkly</div>
-                <div>⚡</div>
-              </div>
-              <div class="phoneBody">
-                <div style="font-weight:900;font-size:18px;letter-spacing:-0.02em">You’re earning while you move</div>
-                <div style="margin-top:6px;color:rgba(232,238,252,.75);font-size:13px;line-height:1.45">
-                  Steps convert into points automatically. Redeem inside the app.
-                </div>
+        <div class="widget-pills">
+          <div class="metric-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#f59e0b" aria-hidden="true">
+              <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.1-1.01L12 2z"/>
+            </svg>
+            <span id="pointsCounter">+168 Points</span>
+          </div>
+          <div class="metric-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+            Auto Tracking On
+          </div>
+        </div>
+      </div>
 
-                <div class="statRow" aria-label="Stats">
-                  <div class="stat">
-                    <div class="n">6,420</div>
-                    <div class="t">Steps today</div>
-                  </div>
-                  <div class="stat">
-                    <div class="n">128</div>
-                    <div class="t">Points earned</div>
-                  </div>
-                </div>
+      <!-- Hero Copy & Primary CTA -->
+      <div class="hero-copy">
+        <h1 class="hero-title">Get Rewarded For Every Step</h1>
+        <p class="hero-sub">
+          Walk daily, earn points automatically in the background, and redeem rewards anytime.
+        </p>
 
-                <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
-                  <div style="padding:8px 10px;border-radius:999px;background:rgba(46,204,113,.16);border:1px solid rgba(46,204,113,.25);font-weight:800;font-size:12px">
-                    ✅ Background tracking
-                  </div>
-                  <div style="padding:8px 10px;border-radius:999px;background:rgba(37,99,235,.14);border:1px solid rgba(37,99,235,.22);font-weight:800;font-size:12px">
-                    🎁 Redeem rewards
-                  </div>
-                </div>
+        <a href="https://swcapp.com/i/walkly.us" id="download" class="cta-btn">
+          START EARNING FREE <span>&rarr;</span>
+        </a>
+        <p class="cta-micro">Free download &bull; No credit card &bull; Works worldwide</p>
 
-                <div style="margin-top:12px" class="softCard">
-                  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-                    <div>
-                      <div style="font-weight:900;color:#0b1220">Quick start</div>
-                      <div class="tiny">Tap download → install → walk</div>
-                    </div>
-                    <button class="btn btnPrimary" id="btnMock" style="--px:14px;--py:10px;font-size:13px">Download</button>
-                  </div>
-                </div>
+        <!-- 3-Item Feature Strip -->
+        <div class="trust-strip">
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10"/>
+                <polyline points="1 20 1 14 7 14"/>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+              </svg>
+            </span>
+            Background Sync
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="13" r="8"/>
+                <path d="M12 9v4l2 2"/>
+                <path d="M9 2h6"/>
+              </svg>
+            </span>
+            60s Setup
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 12 20 22 4 22 4 12"/>
+                <rect x="2" y="7" width="20" height="5"/>
+                <line x1="12" y1="22" x2="12" y2="7"/>
+                <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+                <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+              </svg>
+            </span>
+            100% Free
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-              </div>
+  <main class="container">
+    <div class="divider"></div>
+
+    <!-- How It Works Section -->
+    <section class="steps-section reveal">
+      <div class="section-head-center">
+        <div class="section-kicker">3 SIMPLE STEPS</div>
+        <h2 class="section-heading">How it works</h2>
+      </div>
+
+      <div class="steps-list">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-card">Tap Start Earning Free to install the app on iOS or Android.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-card">Allow step tracking so your daily movement counts automatically.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-card">Walk as usual and redeem your points for rewards anytime.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Feedback / Live Comments Section -->
+    <section class="feedback-section reveal">
+      <div class="feedback-header">
+        <div class="feedback-title">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+          Feedback
+        </div>
+        <div class="feedback-live">
+          <span class="live-dot"></span>
+          LIVE
+        </div>
+      </div>
+
+      <!-- Post a Comment -->
+      <div class="comment-input-row">
+        <div class="you-avatar">You</div>
+        <form class="comment-form" id="commentForm">
+          <input
+            type="text"
+            id="commentInput"
+            class="comment-input"
+            placeholder="Write a comment..."
+            autocomplete="off"
+          />
+          <button type="submit" class="post-btn">Post</button>
+        </form>
+      </div>
+
+      <!-- Comments Feed -->
+      <div class="comments-list" id="commentsList">
+        <!-- Comment 1 -->
+        <div class="comment-card">
+          <img class="comment-avatar" src="https://i.pravatar.cc/100?img=47" alt="Sarah K." />
+          <div class="comment-main">
+            <div class="comment-top">
+              <span class="comment-author">Sarah K.</span>
+              <span class="comment-time">1h</span>
+            </div>
+            <div class="comment-bottom">
+              <p class="comment-text">I already walk my dog every day, so earning points in the background is a total no-brainer.</p>
+              <button class="like-btn liked" onclick="toggleLike(this)">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+                <span>76</span>
+              </button>
             </div>
           </div>
         </div>
 
+        <!-- Comment 2 -->
+        <div class="comment-card">
+          <img class="comment-avatar" src="https://i.pravatar.cc/100?img=11" alt="Jason M." />
+          <div class="comment-main">
+            <div class="comment-top">
+              <span class="comment-author">Jason M.</span>
+              <span class="comment-time">3h</span>
+            </div>
+            <div class="comment-bottom">
+              <p class="comment-text">Setup took under a minute on my phone and it barely touches my battery.</p>
+              <button class="like-btn" onclick="toggleLike(this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+                <span>54</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comment 3 -->
+        <div class="comment-card">
+          <img class="comment-avatar" src="https://i.pravatar.cc/100?img=32" alt="Maya R." />
+          <div class="comment-main">
+            <div class="comment-top">
+              <span class="comment-author">Maya R.</span>
+              <span class="comment-time">5h</span>
+            </div>
+            <div class="comment-bottom">
+              <p class="comment-text">Just redeemed my first reward just from walking to class and errands all week!</p>
+              <button class="like-btn" onclick="toggleLike(this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+                <span>43</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="load-more-wrap">
+        <button class="load-more-btn" id="loadMoreBtn" onclick="loadMoreComments()">
+          Load more comments
+        </button>
       </div>
     </section>
 
-    <!-- HOW IT WORKS -->
-    <section class="section" id="how">
-      <h2 class="sectionTitle">How It Works</h2>
-      <p class="sectionLead">Three simple steps. No confusing setup. One tap to start.</p>
-
-      <div class="grid3 steps">
-        <div class="tile step">
-          <div class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M12 3v10" stroke="#2ECC71" stroke-width="2" stroke-linecap="round"/>
-              <path d="M7 8l5-5 5 5" stroke="#2ECC71" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M5 14v4a3 3 0 003 3h8a3 3 0 003-3v-4" stroke="#2ECC71" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>Download the App</h3>
-          <p>Tap the button and install from the official app store.</p>
-        </div>
-
-        <div class="tile step">
-          <div class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M16 11a4 4 0 10-8 0v3a4 4 0 108 0v-3z" stroke="#2ECC71" stroke-width="2"/>
-              <path d="M12 18v3" stroke="#2ECC71" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>Enable Step Tracking</h3>
-          <p>Allow motion access so steps can count accurately.</p>
-        </div>
-
-        <div class="tile step">
-          <div class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M20 7l-8 10L4 11" stroke="#2ECC71" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <h3>Walk & Redeem</h3>
-          <p>Earn points daily and redeem rewards inside the app.</p>
-        </div>
-      </div>
+    <!-- Bottom CTA -->
+    <section class="bottom-cta-section reveal">
+      <a href="https://swcapp.com/i/walkly.us" class="cta-btn">
+        DOWNLOAD &amp; START EARNING <span>&rarr;</span>
+      </a>
     </section>
 
-    <!-- BENEFITS -->
-    <section class="section" id="benefits">
-      <h2 class="sectionTitle">Why People Use Walkly</h2>
-      <p class="sectionLead">Clean, simple, and built around one habit: walking.</p>
-
-      <div class="grid3">
-        <div class="tile">
-          <div class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M12 22s8-4.5 8-11V6l-8-4-8 4v5c0 6.5 8 11 8 11z" stroke="#2ECC71" stroke-width="2"/>
-            </svg>
-          </div>
-          <h3>100% Free to Start</h3>
-          <p>Download and begin earning points right away. Optional in-app features may vary.</p>
-        </div>
-
-        <div class="tile">
-          <div class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M7 7h10v10H7z" stroke="#2ECC71" stroke-width="2"/>
-              <path d="M4 12h3M17 12h3M12 4v3M12 17v3" stroke="#2ECC71" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3>Works in the Background</h3>
-          <p>Motion tracking is designed to be efficient on modern devices.</p>
-        </div>
-
-        <div class="tile">
-          <div class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M12 2a10 10 0 1010 10" stroke="#2ECC71" stroke-width="2"/>
-              <path d="M12 6v6l4 2" stroke="#2ECC71" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <h3>Fast Setup</h3>
-          <p>Most people finish setup in under a minute and start earning the same day.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- TRUST -->
-    <section class="section" id="trust">
-      <h2 class="sectionTitle">Trust & Transparency</h2>
-      <p class="sectionLead">
-        This page helps users discover third-party fitness reward apps. We keep it simple and clear.
+    <!-- Minimal Footer -->
+    <footer class="footer">
+      <p class="footer-line">Walkly.us &bull; Free on iOS &amp; Android &bull; Works worldwide</p>
+      <p class="footer-note">
+        &copy; <span id="year">2026</span> Walkly.us. Affiliate disclosure: We may earn a referral fee when you install through our link at no extra cost to you. Rewards vary by activity and region.
       </p>
-
-      <div class="grid3">
-        <div class="tile">
-          <h3>Clear Destination</h3>
-          <p>You’ll be redirected to an official app store link to install.</p>
-        </div>
-        <div class="tile">
-          <h3>One Action Only</h3>
-          <p>No confusing menus. Just download, install, and walk.</p>
-        </div>
-        <div class="tile">
-          <h3>Disclosure</h3>
-          <p>We may earn a referral fee if you install. This does not increase your cost.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="section" id="faq">
-      <h2 class="sectionTitle">FAQ</h2>
-      <div class="faq">
-        <details>
-          <summary>Is this free?</summary>
-          <p>Yes, the app is free to download. Optional in-app features or offers may vary by region.</p>
-        </details>
-        <details>
-          <summary>Do I earn real money?</summary>
-          <p>You earn in-app points or rewards that can be redeemed inside the app (availability may vary).</p>
-        </details>
-        <details>
-          <summary>Will this drain my battery?</summary>
-          <p>Modern step tracking uses motion sensors efficiently. Results can vary by device and settings.</p>
-        </details>
-        <details>
-          <summary>How do I start?</summary>
-          <p>Tap “Download & Start Earning,” install, allow motion permissions, and start walking.</p>
-        </details>
-      </div>
-    </section>
-
-    <!-- FINAL CTA -->
-    <section class="section">
-      <div class="final">
-        <h2>Ready to Start Earning?</h2>
-        <p>Tap below to download and begin earning from your daily steps today.</p>
-        <a class="btn btnPrimary" id="btnBottom">Download & Start Earning</a>
-        <div class="micro">Free download • No credit card • Start in under 60 seconds</div>
-      </div>
-    </section>
-
-    <footer>
-      <div class="footRow">
-        <div>© <span id="year"></span> Walkly.us</div>
-        <div class="links">
-          <a href="/privacy.html">Privacy Policy</a>
-          <a href="/terms.html">Terms</a>
-        </div>
-      </div>
-
-      <div style="margin-top:10px">
-        Disclosure: This page may contain affiliate/referral links. We may receive compensation if you install an app through our link. Reward availability depends on the app, your activity, device settings, and region.
-      </div>
     </footer>
   </main>
 
-  <!-- Sticky CTA (Mobile) -->
-  <div class="sticky" role="dialog" aria-label="Download prompt">
-    <div class="stickyInner">
-      <div class="stickyTxt">
-        Turn steps into rewards
-        <span>Tap to download & start earning</span>
-      </div>
-      <a class="btn btnPrimary" id="btnSticky" style="--px:16px;--py:12px">Download</a>
-    </div>
-  </div>
-
   <script>
-    // ✅ Put your CPI redirect link here:
-    const LINK = "https://linkthem.net/?offer_id=5035&aff_id=22290";
+    // Apply single global OFFER_LINK to all CTA buttons
+    document.querySelectorAll('.cta-btn').forEach(btn => {
+      btn.href = OFFER_LINK;
+    });
 
-    // Buttons that trigger the redirect
-    const buttonIds = ["btnTop","btnPrimary","btnBottom","btnSticky","btnMock"];
-    const buttons = buttonIds.map(id => document.getElementById(id)).filter(Boolean);
+    // Dynamic footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
 
-    function go() {
-      // Optional: track click event here (GA/Pixel) before redirect if you want
-      window.location.href = LINK;
+    // Animate Step Progress Ring & Counters on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      const ring = document.getElementById('stepRing');
+      const stepEl = document.getElementById('stepCounter');
+      const pointsEl = document.getElementById('pointsCounter');
+
+      const circumference = 2 * Math.PI * 76; // 477.52
+      const targetProgress = 0.84; // 8,420 / 10,000 steps
+      const targetSteps = 8420;
+      const targetPoints = 168;
+
+      ring.style.strokeDasharray = circumference;
+      ring.style.strokeDashoffset = circumference;
+
+      requestAnimationFrame(() => {
+        ring.style.strokeDashoffset = circumference * (1 - targetProgress);
+      });
+
+      const duration = 1200;
+      const start = performance.now();
+
+      function animateNumbers(now) {
+        const elapsed = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - elapsed, 3);
+        const currentSteps = Math.floor(eased * targetSteps);
+        const currentPoints = Math.floor(eased * targetPoints);
+
+        stepEl.textContent = currentSteps.toLocaleString();
+        pointsEl.textContent = `+${currentPoints} Points`;
+
+        if (elapsed < 1) {
+          requestAnimationFrame(animateNumbers);
+        } else {
+          stepEl.textContent = targetSteps.toLocaleString();
+          pointsEl.textContent = `+${targetPoints} Points`;
+        }
+      }
+
+      requestAnimationFrame(animateNumbers);
+    });
+
+    // Scroll Reveal Animation
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach(el => observer.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('visible'));
     }
 
-    buttons.forEach(btn => btn.addEventListener("click", go));
+    // Toggle Like Button
+    function toggleLike(btn) {
+      const countSpan = btn.querySelector('span');
+      const svg = btn.querySelector('svg');
+      let count = parseInt(countSpan.textContent, 10);
 
-    // Year
-    const yearEl = document.getElementById("year");
-    if (yearEl) yearEl.textContent = new Date().getFullYear();
+      if (btn.classList.contains('liked')) {
+        btn.classList.remove('liked');
+        countSpan.textContent = count - 1;
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '2');
+      } else {
+        btn.classList.add('liked');
+        countSpan.textContent = count + 1;
+        svg.setAttribute('fill', 'currentColor');
+        svg.removeAttribute('stroke');
+      }
+    }
+
+    // Post a New Comment
+    document.getElementById('commentForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const input = document.getElementById('commentInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const list = document.getElementById('commentsList');
+      const card = document.createElement('div');
+      card.className = 'comment-card';
+      card.innerHTML = `
+        <div class="you-avatar">You</div>
+        <div class="comment-main">
+          <div class="comment-top">
+            <span class="comment-author">You</span>
+            <span class="comment-time">Just now</span>
+          </div>
+          <div class="comment-bottom">
+            <p class="comment-text"></p>
+            <button class="like-btn" onclick="toggleLike(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+              <span>0</span>
+            </button>
+          </div>
+        </div>
+      `;
+      card.querySelector('.comment-text').textContent = text;
+      list.prepend(card);
+      input.value = '';
+    });
+
+    // Load More Comments
+    function loadMoreComments() {
+      const btn = document.getElementById('loadMoreBtn');
+      const list = document.getElementById('commentsList');
+      const extraComments = [
+        {
+          name: 'Daniel L.',
+          time: '8h',
+          img: 'https://i.pravatar.cc/100?img=15',
+          text: 'I average around 9k steps at work anyway—literally forgot it was running and already stacked up points.',
+          likes: 38
+        },
+        {
+          name: 'Chloe B.',
+          time: '12h',
+          img: 'https://i.pravatar.cc/100?img=25',
+          text: 'Super clean setup and actually motivates me to hit my daily step goal every evening!',
+          likes: 29
+        }
+      ];
+
+      extraComments.forEach(c => {
+        const card = document.createElement('div');
+        card.className = 'comment-card';
+        card.innerHTML = `
+          <img class="comment-avatar" src="${c.img}" alt="${c.name}" />
+          <div class="comment-main">
+            <div class="comment-top">
+              <span class="comment-author">${c.name}</span>
+              <span class="comment-time">${c.time}</span>
+            </div>
+            <div class="comment-bottom">
+              <p class="comment-text">${c.text}</p>
+              <button class="like-btn" onclick="toggleLike(this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+                <span>${c.likes}</span>
+              </button>
+            </div>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+
+      btn.style.display = 'none';
+    }
   </script>
 </body>
 </html>
